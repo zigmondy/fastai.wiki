@@ -1,4 +1,4 @@
-#Getting the fastai lessons working on Windows Ubuntu using WSL 2
+# Getting the fastai lessons working on Windows Ubuntu using WSL 2
 
 ## Install WSL 2 on Windows 10
 https://docs.microsoft.com/en-us/windows/wsl/install

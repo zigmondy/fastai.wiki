@@ -1,7 +1,9 @@
-# Install WSL 2 on Windows 10
+#Getting the fastai lessons working on Windows Ubuntu using WSL 2
+
+## Install WSL 2 on Windows 10
 https://docs.microsoft.com/en-us/windows/wsl/install
 
-# Install CUDA on Ubuntu 20.04
+## Install CUDA on Ubuntu 20.04
 
 - $> apt-key adv --fetch-keys http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/7fa2af80.pub
 
@@ -9,7 +11,7 @@ https://docs.microsoft.com/en-us/windows/wsl/install
 
 - $> apt-get install -y cuda-toolkit-11-6
 
-# Verify if CUDA is installed properly
+## Verify if CUDA is installed properly
 - $> git clone https://github.com/NVIDIA/cuda-samples/tree/master/Samples
 - $> cd cuda-samples/Samples/5_Domain_Specific/BlackScholes
 - $> make
@@ -51,5 +53,5 @@ NOTE: The CUDA Samples are not meant for performance measurements. Results may v
 
 Test passed
 
-# Credits
+## Credits
 https://esttenorio.medium.com/running-fast-ai-on-wsl-2-using-gpu-b8eee2b2e777

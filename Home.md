@@ -83,6 +83,24 @@ Test passed
 - curl -s -L https://nvidia.github.io/libnvidia-container/experimental/$distribution/libnvidia-container-experimental.list | sudo tee /etc/apt/sources.list.d/libnvidia-container-experimental.list
 - sudo apt-get update
 - sudo apt-get install -y nvidia-docker2
+- sudo service docker stop
+- sudo service docker start
+
+## Setting up Fast.ai 
+
+- git clone https://github.com/fastai/fastbook.git
+- cd fastbook
+- code .
+- create file "Dockerfile" with following contents
+
+FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
+COPY requirements.txt .
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+- sudo service docker start
+- sudo docker build -t fastbook .
+- sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
 
 ## Credits
 - https://kontext.tech/article/308/how-to-install-windows-subsystem-for-linux-on-a-non-c-drive

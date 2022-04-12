@@ -19,7 +19,7 @@ wslconfig /l
 ## Set default distribution
 wslconfig /setdefault Ubuntu
 
-To uninstall a distribution, use the following command:
+## To uninstall a distribution, use the following command:
 wslconfig /u distribution_name
 
 ## Install CUDA on Ubuntu 20.04

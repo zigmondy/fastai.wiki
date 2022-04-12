@@ -24,17 +24,19 @@ wslconfig /u distribution_name
 
 ## Install CUDA on Ubuntu 20.04
 
-- $> apt-key adv --fetch-keys http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/7fa2af80.pub
+- sudo apt-key adv --fetch-keys http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/7fa2af80.pub
 
-- $> sh -c 'echo "deb http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64 /" > /etc/apt/sources.list.d/cuda.list'
+- sudo sh -c 'echo "deb http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64 /" > /etc/apt/sources.list.d/cuda.list'
 
-- $> apt-get install -y cuda-toolkit-11-6
+- sudo apt-get update
+
+- sudo apt-get install -y cuda-toolkit-11-6
 
 ## Verify if CUDA is installed properly
-- $> git clone https://github.com/NVIDIA/cuda-samples/tree/master/Samples
-- $> cd cuda-samples/Samples/5_Domain_Specific/BlackScholes
-- $> make
-- $> ./BlackScholes
+- git clone https://github.com/NVIDIA/cuda-samples.git
+- cd cuda-samples/Samples/5_Domain_Specific/BlackScholes
+- make
+- ./BlackScholes
 
 [./BlackScholes] - Starting...
 GPU Device 0: "Pascal" with compute capability 6.1

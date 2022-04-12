@@ -40,38 +40,7 @@ wslconfig /u distribution_name
 
 [./BlackScholes] - Starting...
 GPU Device 0: "Pascal" with compute capability 6.1
-
-Initializing data...
-...allocating CPU memory for options.
-...allocating GPU memory for options.
-...generating input data in CPU mem.
-...copying input data to GPU mem.
-Data init done.
-
-Executing Black-Scholes GPU kernel (512 iterations)...
-Options count             : 8000000
-BlackScholesGPU() time    : 1.242549 msec
-Effective memory bandwidth: 64.383788 GB/s
-Gigaoptions per second    : 6.438379
-
-BlackScholes, Throughput = 6.4384 GOptions/s, Time = 0.00124 s, Size = 8000000 options, NumDevsUsed = 1, Workgroup = 128
-Reading back GPU results...
-Checking the results...
-...running CPU calculations.
-
-Comparing the results...
-L1 norm: 1.741792E-07
-Max absolute error: 1.192093E-05
-
-Shutting down...
-...releasing GPU memory.
-...releasing CPU memory.
-Shutdown done.
-
-[BlackScholes] - Test Summary
-
-NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.
-
+...
 Test passed
 
 ## Install Docker inside WSL

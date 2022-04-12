@@ -61,12 +61,12 @@ Test passed
 - cd fastbook
 - code .
 - create file "Dockerfile" with following contents
-
+``
 FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
 COPY requirements.txt .
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
-
+``
 - sudo service docker start
 - sudo docker build -t fastbook .
 - sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest

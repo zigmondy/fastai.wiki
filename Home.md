@@ -3,6 +3,25 @@
 ## Install WSL 2 on Windows 10
 https://docs.microsoft.com/en-us/windows/wsl/install
 
+- mkdir WSL
+- cd WSL
+- Invoke-WebRequest -Uri https://aka.ms/wslubuntu2004 -OutFile Ubuntu2004.appx -UseBasicParsing
+- move .\Ubuntu2004.appx .\Ubuntu2004.zip
+- Expand-Archive .\Ubuntu2004.zip
+- cd Ubuntu2004
+- mv .\Ubuntu_2004.2021.825.0_x64.appx .\Ubuntu_2004.2021.825.0_x64.zip
+- Expand-Archive .\Ubuntu_2004.2021.825.0_x64.zip
+- .\ubuntu.exe
+
+## List all the WSL installations
+wslconfig /l
+
+## Set default distribution
+wslconfig /setdefault Ubuntu
+
+To uninstall a distribution, use the following command:
+wslconfig /u distribution_name
+
 ## Install CUDA on Ubuntu 20.04
 
 - $> apt-key adv --fetch-keys http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/7fa2af80.pub
@@ -54,4 +73,5 @@ NOTE: The CUDA Samples are not meant for performance measurements. Results may v
 Test passed
 
 ## Credits
-https://esttenorio.medium.com/running-fast-ai-on-wsl-2-using-gpu-b8eee2b2e777
+- https://kontext.tech/article/308/how-to-install-windows-subsystem-for-linux-on-a-non-c-drive
+- https://esttenorio.medium.com/running-fast-ai-on-wsl-2-using-gpu-b8eee2b2e777

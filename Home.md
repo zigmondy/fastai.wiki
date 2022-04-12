@@ -74,6 +74,16 @@ NOTE: The CUDA Samples are not meant for performance measurements. Results may v
 
 Test passed
 
+## Install Docker inside WSL
+
+- curl https://get.docker.com | sh
+- distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+- curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
+- curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+- curl -s -L https://nvidia.github.io/libnvidia-container/experimental/$distribution/libnvidia-container-experimental.list | sudo tee /etc/apt/sources.list.d/libnvidia-container-experimental.list
+- sudo apt-get update
+- sudo apt-get install -y nvidia-docker2
+
 ## Credits
 - https://kontext.tech/article/308/how-to-install-windows-subsystem-for-linux-on-a-non-c-drive
 - https://esttenorio.medium.com/running-fast-ai-on-wsl-2-using-gpu-b8eee2b2e777

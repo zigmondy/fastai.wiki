@@ -63,8 +63,11 @@ Test passed
 - create file "Dockerfile" with following contents
 ``
 FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
+
 COPY requirements.txt .
+
 RUN pip install --upgrade pip
+
 RUN pip install -r requirements.txt
 ``
 - sudo service docker start

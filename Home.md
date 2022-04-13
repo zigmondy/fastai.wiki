@@ -70,11 +70,13 @@ _RUN pip install -r requirements.txt_
 - sudo service docker start
 - sudo docker build -t fastbook .
 - sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
+- http://127.0.0.1:8888/tree
 
 ## Remove Container
 - sudo docker ps -a
 - sudo docker container rm jupyter
 - sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
+- http://127.0.0.1:8888/tree
 
 ## Credits
 - https://kontext.tech/article/308/how-to-install-windows-subsystem-for-linux-on-a-non-c-drive

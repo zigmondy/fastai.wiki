@@ -66,7 +66,7 @@ Test passed
 
 FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
 COPY requirements.txt .
-COPY fastbook .
+COPY fastbook .\fastbook
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
 

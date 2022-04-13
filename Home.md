@@ -74,6 +74,7 @@ _RUN pip install -r requirements.txt_
 
 ## Remove Container
 - sudo docker ps -a
+- sudo docker stop jupyter
 - sudo docker container rm jupyter
 - sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
 - http://127.0.0.1:8888/tree

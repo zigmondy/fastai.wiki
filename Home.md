@@ -71,6 +71,11 @@ _RUN pip install -r requirements.txt_
 - sudo docker build -t fastbook .
 - sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
 
+## Remove Container
+- sudo docker ps -a
+- sudo docker container rm jupyter
+- sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
+
 ## Credits
 - https://kontext.tech/article/308/how-to-install-windows-subsystem-for-linux-on-a-non-c-drive
 - https://esttenorio.medium.com/running-fast-ai-on-wsl-2-using-gpu-b8eee2b2e777

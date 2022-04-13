@@ -58,14 +58,17 @@ Test passed
 ## Setting up Fast.ai 
 
 - git clone https://github.com/fastai/fastbook.git
+- mkdir fastbook
+- cp *.* fastbook 
 - cd fastbook
 - code .
 - create file "Dockerfile" with following contents
 
-_FROM tensorflow/tensorflow:latest-gpu-py3-jupyter_
-_COPY requirements.txt ._
-_RUN pip install --upgrade pip_
-_RUN pip install -r requirements.txt_
+FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
+COPY requirements.txt .
+COPY fastbook .
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
 
 - sudo service docker start
 - sudo docker build -t fastbook .

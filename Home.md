@@ -11,6 +11,7 @@ https://docs.microsoft.com/en-us/windows/wsl/install
 - cd Ubuntu2004
 - mv .\Ubuntu_2004.2021.825.0_x64.appx .\Ubuntu_2004.2021.825.0_x64.zip
 - Expand-Archive .\Ubuntu_2004.2021.825.0_x64.zip
+- cd Ubuntu_2004.2021.825.0_x64
 - .\ubuntu.exe
 
 ## List all the WSL installations

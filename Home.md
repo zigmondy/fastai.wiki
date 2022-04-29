@@ -40,40 +40,31 @@ sudo service docker start
 ```
 
 ## Setting up Fast.ai 
-
-- git clone https://github.com/fastai/fastbook.git
-- create file "Dockerfile" with following contents
+```
+git clone https://github.com/fastai/fastbook.git
+create file "Dockerfile" with following contents
+```
 
 ```
-FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
+FROM tensorflow/tensorflow:latest-gpu-jupyter
 RUN   apt-key del 7fa2af80
 ADD   https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/cuda-keyring_1.0-1_all.deb .
 RUN   dpkg -i cuda-keyring_1.0-1_all.deb
 RUN rm /etc/apt/sources.list.d/cuda.list
 RUN rm /etc/apt/sources.list.d/nvidia-ml.list
 RUN   apt-get update
-# Install python 3.7
-RUN apt install software-properties-common -y
-RUN add-apt-repository ppa:deadsnakes/ppa
-RUN apt install python3.7 -y
-# Make python 3.7 the default
-# Add 3.7 to the available alternatives
-RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.7 1
-# Set python3.7 as the default python
-RUN update-alternatives --set python /usr/bin/python3.7
-# Install pip
-RUN apt install python3-pip -y
-RUN python -m pip install --upgrade pip
 COPY fastbook/requirements.txt .
 COPY fastbook .
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
 ```
 
+```
 - sudo service docker start
 - sudo docker build -t fastbook .
 - sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
 - http://127.0.0.1:8888/tree
+```
 
 ## Remove Container
 - sudo docker ps -a

@@ -24,7 +24,6 @@ wslconfig /setdefault Ubuntu
 ## To uninstall a distribution, use the following command
 wslconfig /u Ubuntu
 
-
 ## Install Docker inside WSL
 
 ```
@@ -62,16 +61,17 @@ RUN pip install -r requirements.txt
 ```
 sudo service docker start
 sudo docker build -t fastbook .
-sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
-http://127.0.0.1:8888/tree
+sudo docker exec jupyter pip install fastbook
+sudo docker run --name jupyter -it --gpus all --network host --shm-size=6g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
 ```
 
 ## Remove Container
-- sudo docker ps -a
-- sudo docker stop jupyter
-- sudo docker container rm jupyter
-- sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
-- http://127.0.0.1:8888/tree
+```
+sudo docker ps -a
+sudo docker stop jupyter
+sudo docker container rm jupyter
+sudo docker run --name jupyter -it --gpus all --network host --shm-size=6g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
+```
 
 ## Credits
 - https://kontext.tech/article/308/how-to-install-windows-subsystem-for-linux-on-a-non-c-drive

@@ -52,7 +52,6 @@ RUN   dpkg -i cuda-keyring_1.0-1_all.deb
 RUN rm /etc/apt/sources.list.d/cuda.list
 RUN rm /etc/apt/sources.list.d/nvidia-ml.list
 RUN   apt-get update
-COPY fastbook/requirements.txt .
 COPY fastbook .
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt

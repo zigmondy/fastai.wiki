@@ -2,17 +2,18 @@
 
 ## Install WSL 2 on Windows 10
 https://docs.microsoft.com/en-us/windows/wsl/install
-
-- mkdir WSL
-- cd WSL
-- Invoke-WebRequest -Uri https://aka.ms/wslubuntu2004 -OutFile Ubuntu2004.appx -UseBasicParsing
-- move .\Ubuntu2004.appx .\Ubuntu2004.zip
-- Expand-Archive .\Ubuntu2004.zip
-- cd Ubuntu2004
-- mv .\Ubuntu_2004.2021.825.0_x64.appx .\Ubuntu_2004.2021.825.0_x64.zip
-- Expand-Archive .\Ubuntu_2004.2021.825.0_x64.zip
-- cd Ubuntu_2004.2021.825.0_x64
-- .\ubuntu.exe
+```
+mkdir WSL
+cd WSL
+Invoke-WebRequest -Uri https://aka.ms/wslubuntu2004 -OutFile Ubuntu2004.appx -UseBasicParsing
+move .\Ubuntu2004.appx .\Ubuntu2004.zip
+Expand-Archive .\Ubuntu2004.zip
+cd Ubuntu2004
+mv .\Ubuntu_2004.2021.825.0_x64.appx .\Ubuntu_2004.2021.825.0_x64.zip
+Expand-Archive .\Ubuntu_2004.2021.825.0_x64.zip
+cd Ubuntu_2004.2021.825.0_x64
+.\ubuntu.exe
+```
 
 ## List all the WSL installations
 wslconfig /l

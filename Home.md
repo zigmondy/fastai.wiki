@@ -42,9 +42,9 @@ sudo service docker start
 ## Setting up Fast.ai 
 ```
 git clone https://github.com/fastai/fastbook.git
-create file "Dockerfile" with following contents
-```
 
+```
+Create file "Dockerfile" with following contents
 ```
 FROM tensorflow/tensorflow:latest-gpu-jupyter
 RUN   apt-key del 7fa2af80
@@ -60,10 +60,10 @@ RUN pip install -r requirements.txt
 ```
 
 ```
-- sudo service docker start
-- sudo docker build -t fastbook .
-- sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
-- http://127.0.0.1:8888/tree
+sudo service docker start
+sudo docker build -t fastbook .
+sudo docker run --name jupyter -it --gpus all --network host --shm-size=1g -p 8888:8888 -v ${cwd}:/tf/notebooks fastbook:latest
+http://127.0.0.1:8888/tree
 ```
 
 ## Remove Container

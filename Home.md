@@ -22,7 +22,7 @@ wslconfig /l
 wslconfig /setdefault Ubuntu
 
 ## To uninstall a distribution, use the following command
-wslconfig /u distribution_name
+wslconfig /u Ubuntu
 
 
 ## Install Docker inside WSL

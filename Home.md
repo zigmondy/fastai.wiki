@@ -64,6 +64,12 @@ Test passed
 - create file "Dockerfile" with following contents
 
 FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
+RUN   apt-key del 7fa2af80
+ADD   https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/cuda-keyring_1.0-1_all.deb .
+RUN   dpkg -i cuda-keyring_1.0-1_all.deb
+RUN rm /etc/apt/sources.list.d/cuda.list
+RUN rm /etc/apt/sources.list.d/nvidia-ml.list
+RUN   apt-get update
 # Install python 3.7
 RUN apt install software-properties-common -y
 RUN add-apt-repository ppa:deadsnakes/ppa

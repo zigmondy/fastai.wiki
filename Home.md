@@ -27,6 +27,8 @@ wslconfig /u distribution_name
 
 - sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/3bf863cc.pub
 
+- sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/ubuntu1804/x86_64/3bf863cc.pub
+
 - sudo sh -c 'echo "deb http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64 /" > /etc/apt/sources.list.d/cuda.list'
 
 - sudo apt-get update
@@ -59,13 +61,23 @@ Test passed
 ## Setting up Fast.ai 
 
 - git clone https://github.com/fastai/fastbook.git
-- copy all files in a subdirectory fb
-- code .
 - create file "Dockerfile" with following contents
 
 FROM tensorflow/tensorflow:latest-gpu-py3-jupyter
-COPY requirements.txt .
-COPY fb .
+# Install python 3.7
+RUN apt install software-properties-common -y
+RUN add-apt-repository ppa:deadsnakes/ppa
+RUN apt install python3.7 -y
+# Make python 3.7 the default
+# Add 3.7 to the available alternatives
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.7 1
+# Set python3.7 as the default python
+RUN update-alternatives --set python /usr/bin/python3.7
+# Install pip
+RUN apt install python3-pip -y
+RUN python -m pip install --upgrade pip
+COPY fastbook/requirements.txt .
+COPY fastbook .
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
 

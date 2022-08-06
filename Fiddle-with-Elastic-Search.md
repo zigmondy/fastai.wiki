@@ -58,3 +58,30 @@ curl -XDELETE 'http://localhost:9200/_all'
 ## Credits
 https://levelup.gitconnected.com/how-to-run-elasticsearch-8-on-docker-for-local-development-401fd3fff829
 https://markheath.net/post/exploring-elasticsearch-with-docker
+
+## Examples
+
+GET _search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+DELETE emailindex/_doc/2iXtdIIBUd03SaOCW5DJ
+
+POST emailindex/_doc/2SXpdIIBUd03SaOCupDN
+{
+  "@timestamp": "2099-11-15T13:12:00",
+  "message": "GET /search HTTP/1.1 200 1070000",
+  "user": {
+    "id": "nitin"
+  }
+}
+
+POST emailindex/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}

@@ -1,6 +1,6 @@
 ## Install
 
-- sysctl -w vm.max_map_count=262144
+- sudo sysctl -w vm.max_map_count=262144
 
 - sudo docker network create es-stack-network
 

@@ -4,19 +4,33 @@
 
 - sudo docker network create es-stack-network
 
-- sudo docker run -d --name elasticsearchdb --net es-stack-network -p 9200:9200 -p 9300:9300 -e "discovery.type=single-node" elasticsearch:6.8.13
+- docker run \
+      --name elasticsearch \
+      --net elastic \
+      -p 9200:9200 \
+      -e discovery.type=single-node \
+      -e ES_JAVA_OPTS="-Xms1g -Xmx1g"\
+      -e xpack.security.enabled=false \
+      -it \
+      docker.elastic.co/elasticsearch/elasticsearch:8.3.3
 
-- sudo docker run -d --name kibana-es-ui --net es-stack-network -e "ELASTICSEARCH_URL=http://elasticsearchdb:9200" -p 5601:5601 kibana:6.8.13
+- sudo docker run \
+    --name kibana \
+    --net elastic \
+    -p 5601:5601 \
+    docker.elastic.co/kibana/kibana:8.3.3
+
+## Check cluster health
+curl http://localhost:9200/_cluster/health?pretty
+
+## Kibana
+http://localhost:5601/app/dev_tools#/console
 
 ## Docker Related
 
 - sudo docker ps -a
 - sudo docker stop jupyter
 - sudo docker container rm jupyter
-
-## Check cluster health
-
-curl http://localhost:9200/_cluster/health?pretty
 
 ## Insert tweet
 
@@ -42,4 +56,5 @@ curl -XDELETE 'http://localhost:9200/_all'
 ```
 
 ## Credits
+https://levelup.gitconnected.com/how-to-run-elasticsearch-8-on-docker-for-local-development-401fd3fff829
 https://markheath.net/post/exploring-elasticsearch-with-docker

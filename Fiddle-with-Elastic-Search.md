@@ -12,5 +12,16 @@
 
 curl http://localhost:9200/_cluster/health?pretty
 
+## Insert tweet
+
+'''
+curl -XPOST localhost:9200/twitter/tweed/1 -H "Content-Type: application/json" -d '
+{
+"user": "oveits",
+"message": "this is my first elasticsearch message",
+"postDate": "2016-11-18T15:55:00"
+}'
+'''
+
 ## Credits
 https://markheath.net/post/exploring-elasticsearch-with-docker

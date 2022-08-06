@@ -17,10 +17,21 @@ curl http://localhost:9200/_cluster/health?pretty
 ```
 curl -XPOST localhost:9200/twitter/tweed/1 -H "Content-Type: application/json" -d '
 {
-"user": "oveits",
+"user": "nitin",
 "message": "this is my first elasticsearch message",
 "postDate": "2016-11-18T15:55:00"
 }'
+```
+## Search tweet
+
+```
+curl -XGET localhost:9200/twitter/_search?q=message:elasticsearch
+```
+
+## Delete all tweets
+
+```
+curl -XDELETE 'http://localhost:9200/_all'
 ```
 
 ## Credits

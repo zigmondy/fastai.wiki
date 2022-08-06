@@ -25,6 +25,9 @@ wslconfig /setdefault Ubuntu
 wslconfig /u Ubuntu
 
 ## Install Docker inside WSL
+https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
+
+## Install Docker inside WSL (NVIDIA)
 
 ```
 curl https://get.docker.com | sh

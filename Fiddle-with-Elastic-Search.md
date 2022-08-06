@@ -26,6 +26,7 @@ curl -XPOST localhost:9200/twitter/tweed/1 -H "Content-Type: application/json" -
 
 ```
 curl -XGET localhost:9200/twitter/_search?q=message:elasticsearch
+curl -XGET 'http://localhost:9200/gmail/email/_search?q=from:bda'
 ```
 
 ## Delete all tweets
